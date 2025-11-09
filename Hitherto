@@ -1,0 +1,138 @@
+import React from "react";
+
+// LandingDenimGrid.jsx
+// Single-file React component (Tailwind-ready) that creates a grid-like structure
+// imitating raw-edged denim with unfinished/ragged edges for a landing page.
+
+export default function LandingDenimGrid() {
+  return (
+    <div className="min-h-screen bg-[#0b0b0b] flex items-center justify-center p-8">
+      <div className="w-full max-w-6xl">
+        <header className="mb-8 flex items-center justify-between text-white">
+          <h1 className="text-2xl font-semibold tracking-wide">HITHERT0 — Collections</h1>
+          <nav className="space-x-4 text-sm opacity-90">
+            <a href="#" className="hover:underline">F/W 23</a>
+            <a href="#" className="hover:underline">F/W 24</a>
+            <a href="#" className="hover:underline">F/W 25</a>
+            <a href="#" className="hover:underline">S/S 26</a>
+          </nav>
+        </header>
+
+        {/* Denim grid container */}
+        <section className="relative bg-black rounded-2xl overflow-visible p-6" aria-label="Denim grid">
+          {/* Subtle denim texture layer */}
+          <div className="absolute inset-0 -z-10 denim-bg rounded-2xl" />
+
+          {/* Grid overlay with raw-looking margins */}
+          <div className="relative z-10">
+            <div className="denim-frame p-6 rounded-xl overflow-visible">
+              <div className="grid gap-6 grid-cols-1 md:grid-cols-3">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <article key={i} className="denim-card group relative overflow-visible">
+                    <div className="image placeholder h-48 rounded-md overflow-hidden">
+                      {/* Replace this with <img src="..." /> */}
+                      <div className="h-full w-full bg-cover bg-center" style={{ backgroundImage: `url('/images/placeholder-${(i%3)+1}.jpg')` }} />
+                    </div>
+                    <h3 className="mt-3 text-white text-sm font-medium">Collection {i + 1}</h3>
+                    <p className="text-xs opacity-80 mt-1">Seasonal edit — Raw edge treatment</p>
+
+                    {/* Torn corner accent */}
+                    <span className="torn-corner" />
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            {/* Horizontal denim grid lines */}
+            <div className="pointer-events-none absolute inset-6 -z-5 grid-lines" />
+          </div>
+        </section>
+      </div>
+
+      {/* Component-specific styles (Tailwind for layout; plain CSS for texture & raw edges) */}
+      <style jsx>{`
+        /* Denim background: subtle indigo with thread-like noise using SVG data URL */
+        .denim-bg {
+          background-color: #0f3a63;
+          background-image:
+            linear-gradient(180deg, rgba(255,255,255,0.02) 0%, transparent 30%),
+            url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><defs><filter id='n' x='-20%' y='-20%' width='140%' height='140%'><feTurbulence baseFrequency='0.8' numOctaves='1' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter></defs><rect width='100%' height='100%' filter='url(%23n)' opacity='0.06' fill='%230d2b4a'/></svg>");
+          background-size: cover;
+          filter: contrast(1.05) saturate(1.1);
+          mix-blend-mode: normal;
+          transform: translateZ(0);
+        }
+
+        /* Frame that has a subtle stitched look and raw cut border using mask */
+        .denim-frame {
+          background: rgba(0,0,0,0.45);
+          border: 1px solid rgba(255,255,255,0.04);
+          position: relative;
+        }
+
+        /* Grid lines: imitate stitched grid and raw cut gaps */
+        .grid-lines::before,
+        .grid-lines::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+        }
+
+        /* vertical + horizontal faint lines */
+        .grid-lines::before {
+          background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 60px),
+                            repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 60px);
+          opacity: 0.9;
+          mix-blend-mode: overlay;
+        }
+
+        /* Rough torn edge effect: uses SVG mask to create ragged edges */
+        .denim-card {
+          background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+          padding: 12px;
+          border-radius: 6px;
+          border: 1px solid rgba(255,255,255,0.03);
+        }
+
+        /* tiny torn corner accent */
+        .torn-corner {
+          position: absolute;
+          right: -8px;
+          top: -8px;
+          width: 40px;
+          height: 40px;
+          display: block;
+          background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(0,0,0,0.15));
+          transform: rotate(10deg);
+          filter: drop-shadow(0 2px 2px rgba(0,0,0,0.35));
+          mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><path fill='black' d='M0 6 Q6 0 14 2 Q22 4 28 2 Q34 0 40 6 V40 H0 Z'/></svg>");
+          -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><path fill='black' d='M0 6 Q6 0 14 2 Q22 4 28 2 Q34 0 40 6 V40 H0 Z'/></svg>");
+        }
+
+        /* Larger unfinished edge look for the whole frame (top and bottom) using mask */
+        .denim-frame::before,
+        .denim-frame::after {
+          content: "";
+          position: absolute;
+          left: -18px;
+          right: -18px;
+          height: 28px;
+          background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+          z-index: 5;
+          pointer-events: none;
+          mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='28' viewBox='0 0 800 28'><path fill='black' d='M0 10 C30 3 60 18 90 10 C120 2 150 14 180 10 C210 6 240 18 270 10 C300 2 330 16 360 10 C390 4 420 18 450 10 C480 2 510 16 540 10 C570 4 600 18 630 10 C660 2 690 14 720 10 C750 6 780 20 800 10 V28 H0 Z' /></svg>");
+          -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='28' viewBox='0 0 800 28'><path fill='black' d='M0 10 C30 3 60 18 90 10 C120 2 150 14 180 10 C210 6 240 18 270 10 C300 2 330 16 360 10 C390 4 420 18 450 10 C480 2 510 16 540 10 C570 4 600 18 630 10 C660 2 690 14 720 10 C750 6 780 20 800 10 V28 H0 Z' /></svg>");
+        }
+
+        .denim-frame::before { top: -18px; transform: rotate(0deg); }
+        .denim-frame::after { bottom: -18px; transform: rotate(180deg); }
+
+        /* Responsive tweaks */
+        @media (max-width: 768px) {
+          .grid-lines::before { background-size: 1px 40px, 1px 40px; }
+        }
+      `}</style>
+    </div>
+  );
+}
